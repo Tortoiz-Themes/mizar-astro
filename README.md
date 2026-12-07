@@ -9,6 +9,8 @@ Your own Linktree-style page, built with Astro and set up in one YAML file. For 
   <img src=".github/readme/screenshot-light.jpg" alt="Mizar on a desktop screen and a phone: a round avatar, the name Mizar Hale, a short bio, a black Subscribe button, social icons and a list of links with small grey labels.">
 </picture>
 
+On 7 December 2026, Google PageSpeed Insights gave the demo 100 for Performance, Accessibility, Best Practices and SEO, on mobile and desktop.
+
 Mizar for Astro looks exactly like [Mizar for Jekyll](https://github.com/Tortoiz-Themes/mizar-jekyll). Pick the one that fits the tools you like.
 
 ## Quick start on GitHub Pages: 5 steps, no terminal

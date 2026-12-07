@@ -1,0 +1,18 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs and local files
+npm-debug.log*
+.env
+.env.*
+.DS_Store
+.claude/
+
+# Our own tools: kept on this machine, never in the public theme repo.
+research/
+scripts/
+releases/

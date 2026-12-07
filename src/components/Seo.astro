@@ -1,0 +1,62 @@
+---
+// Title, description and the preview card people see when the page is shared.
+// The share picture is share_image from mizar.yml, else the avatar when it isn't an SVG
+// (social sites can't show SVG previews).
+import { getImage } from 'astro:assets';
+import { getSettings } from '../lib/mizar';
+
+interface Props {
+  title?: string;
+  noindex?: boolean;
+}
+
+const { site, profile, social, share_image } = await getSettings();
+const name = site.title || profile.name;
+const title = Astro.props.title ? `${Astro.props.title} · ${name}` : name;
+const description = site.description || profile.line;
+const isHome = !Astro.props.title;
+
+const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+const canonical = abs(Astro.url.pathname);
+
+const avatarRaster = profile.avatar && profile.avatar.format !== 'svg' ? profile.avatar : undefined;
+const share = share_image
+  ? await getImage({ src: share_image, width: 1200, format: 'jpg', quality: 85 })
+  : avatarRaster
+    ? await getImage({ src: avatarRaster, width: 400, format: 'jpg', quality: 85 })
+    : undefined;
+const card = share_image ? 'summary_large_image' : 'summary';
+// The same file the page shows, so the build doesn't copy the avatar twice.
+const avatar = profile.avatar ? await getImage({ src: profile.avatar, width: 96, height: 96 }) : undefined;
+
+// Who this page is about, for search engines. Home page only.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: abs(import.meta.env.BASE_URL),
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name || site.title,
+    ...(profile.line && { description: profile.line }),
+    ...(avatar && { image: abs(avatar.src) }),
+    ...(social.some((s) => !s.url.startsWith('mailto:')) && {
+      sameAs: social.filter((s) => !s.url.startsWith('mailto:')).map((s) => s.url),
+    }),
+    url: abs(import.meta.env.BASE_URL),
+  },
+};
+---
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+{!Astro.props.noindex && <link rel="canonical" href={canonical} />}
+<meta property="og:type" content="profile" />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={name} />
+{share && <meta property="og:image" content={abs(share.src)} />}
+{share && profile.name && <meta property="og:image:alt" content={profile.name} />}
+<meta name="twitter:card" content={card} />
+{Astro.props.noindex && <meta name="robots" content="noindex" />}
+{Astro.site && !Astro.props.noindex && <link rel="sitemap" href={abs(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/sitemap-index.xml`)} />}
+{isHome && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}

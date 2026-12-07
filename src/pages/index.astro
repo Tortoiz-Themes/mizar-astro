@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { getSettings, href, destination, initials, bioHtml } from '../lib/mizar';
+import { icons } from '../lib/icons';
+
+const { profile, links, social, words } = await getSettings();
+const shown = links.filter((l) => !l.hidden);
+const button = profile.button?.label && profile.button?.url ? profile.button : undefined;
+---
+<Base>
+  {shown.length > 0 && <a class="skip-link" href="#links">{words.skip_link}</a>}
+  <main class="page" id="main">
+    <header class="profile">
+      {
+        profile.avatar ? (
+          <Image class="profile__avatar" src={profile.avatar} alt="" width={96} height={96} densities={profile.avatar.format === 'svg' ? undefined : [1, 2]} loading="eager" fetchpriority="high" />
+        ) : (
+          <span class="profile__avatar profile__avatar--initials" aria-hidden="true">{initials(profile.name)}</span>
+        )
+      }
+      <div class="profile__text">
+        <h1 class="profile__name">{profile.name}</h1>
+        {profile.line && <p class="profile__line">{profile.line}</p>}
+      </div>
+    </header>
+
+    {profile.bio && <div class="bio" set:html={bioHtml(profile.bio)} />}
+
+    {
+      (button || social.length > 0) && (
+        <div class="actions">
+          {button && <a class="pill" href={href(button.url)}>{button.label}</a>}
+          {social.length > 0 && (
+            <ul class="social" role="list">
+              {social.map((s) => {
+                const icon = icons[s.icon] ?? icons.website;
+                const name = s.label || icon.label;
+                return (
+                  <li>
+                    <a class="social__link" href={href(s.url)} aria-label={name} title={name} set:html={icon.svg} />
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      )
+    }
+
+    {
+      shown.length > 0 && (
+        <>
+          <h2 class="visually-hidden" id="links">{words.links}</h2>
+          <ul class="links" role="list">
+            {shown.map((l) => {
+              // The grey label: the group, then where the link goes.
+              const where = destination(l.url);
+              const kicker = [l.group, where].filter(Boolean).join(' · ');
+              return (
+                <li>
+                  <a class="link" href={href(l.url)}>
+                    {kicker && <span class="link__kicker">{kicker}</span>}
+                    <span class="link__title">{l.title}</span>
+                    {l.note && <span class="link__note">{l.note}</span>}
+                    <svg class="link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )
+    }
+  </main>
+</Base>

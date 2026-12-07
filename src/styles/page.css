@@ -1,0 +1,137 @@
+/* Mizar page: profile, bio, main button, social icons, link list, footer. */
+@layer page {
+  .page {
+    flex: 1;
+    width: 100%;
+    max-width: calc(var(--column) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding: var(--space-12) var(--gutter);
+  }
+  @media (min-width: 48rem) { .page { padding-top: var(--space-24); } }
+
+  /* Profile: avatar above the name on phones, beside it from 30rem up. */
+  .profile { display: grid; gap: var(--space-4); align-items: center; }
+  .profile__avatar {
+    width: 4.5rem; height: 4.5rem; border-radius: 50%;
+    object-fit: cover; background: var(--surface);
+  }
+  .profile__avatar--initials {
+    display: grid; place-items: center;
+    font-family: var(--font-serif); font-weight: 600; font-size: 1.5rem; color: var(--muted);
+  }
+  .profile__text { min-width: 0; }
+  .profile__name {
+    font-family: var(--font-serif);
+    font-size: var(--text-name);
+    font-weight: 620;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .profile__line { margin-top: var(--space-2); color: var(--muted); font-size: var(--text-ui); }
+  @media (min-width: 30rem) {
+    .profile { grid-template-columns: auto 1fr; gap: var(--space-6); }
+    .profile__avatar { width: 6rem; height: 6rem; }
+  }
+
+  .bio {
+    margin-top: var(--space-6);
+    font-family: var(--font-serif);
+    font-size: var(--text-bio);
+    line-height: 1.6;
+  }
+  .bio > * + * { margin-top: var(--space-4); }
+  .bio em, .bio strong { font-style: normal; font-weight: 640; } /* no italic file: emphasis is weight */
+  .bio a { text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  .bio a:hover { color: var(--brand); }
+
+  /* The main button and the icon row sit on one line when there's room. */
+  .actions {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-8);
+  }
+  .pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3rem; padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    background: var(--brand); color: var(--on-brand);
+    font-size: var(--text-ui); font-weight: 500; text-decoration: none; text-align: center;
+    transition: opacity var(--ease);
+  }
+  .pill:hover { opacity: 0.86; }
+  @media (max-width: 29.99rem) { .pill { flex: 1 1 100%; } }
+
+  .social { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .social__link {
+    display: grid; place-items: center;
+    width: var(--tap); height: var(--tap); border-radius: 50%;
+    border: 1px solid var(--line-strong); color: var(--ink);
+    transition: border-color var(--ease), color var(--ease);
+  }
+  .social__link svg { width: 1.125rem; height: 1.125rem; }
+  .social__link:hover { border-color: var(--brand); color: var(--brand); }
+
+  /* The link list: rows like a writer's story list, hairlines between them. */
+  .links { margin-top: var(--space-12); border-top: 1px solid var(--line); }
+  .links > li { border-bottom: 1px solid var(--line); }
+  .link {
+    position: relative;
+    display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-4);
+    min-height: 4rem;
+    margin-inline: calc(-1 * var(--space-3));
+    padding: var(--space-6) var(--space-3);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: background-color var(--ease);
+  }
+  .link:hover { background: var(--surface); }
+  .link > span { min-width: 0; overflow-wrap: anywhere; } /* a pasted URL as a title must wrap, not push the page sideways */
+  .link__kicker { grid-column: 1; color: var(--muted); font-size: var(--text-small); }
+  .link__title {
+    grid-column: 1; margin-top: var(--space-1);
+    font-size: var(--text-title); font-weight: 650; line-height: 1.35; letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .link__note { grid-column: 1; margin-top: var(--space-1); color: var(--muted); font-size: var(--text-ui); line-height: 1.45; }
+  .link__arrow {
+    grid-column: 2; grid-row: 1 / span 3; align-self: center;
+    width: 1.25rem; height: 1.25rem; color: var(--muted);
+    transition: transform var(--ease), color var(--ease);
+  }
+  .link:hover .link__title { color: var(--brand); }
+  .link:hover .link__arrow, .link:focus-visible .link__arrow { transform: translateX(3px); color: var(--brand); }
+
+  /* 404 page */
+  .eyebrow { margin-bottom: var(--space-3); color: var(--muted); font-size: var(--text-small); }
+
+  /* Footer */
+  .footer {
+    width: 100%;
+    max-width: calc(var(--column) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding: 0 var(--gutter) var(--space-12);
+    color: var(--muted); font-size: var(--text-small);
+  }
+  .footer__text { margin-bottom: var(--space-4); font-family: var(--font-serif); font-size: 1rem; color: var(--ink); }
+  .footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-6); }
+  .footer__credit a { display: inline-block; padding-block: 0.75rem; text-underline-offset: 0.18em; } /* 44px tall to tap */
+  .footer__credit a:hover { color: var(--brand); }
+
+  .theme-switch {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    min-height: var(--tap); margin-inline-start: calc(-1 * var(--space-3)); padding: 0 var(--space-3);
+    border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: var(--text-small);
+  }
+  .theme-switch:hover { color: var(--ink); background: var(--surface); }
+  .theme-switch svg { width: 1.125rem; height: 1.125rem; }
+  .i-sun { display: none; }
+  /* Show the sun in dark mode (click for light), the moon in light mode. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]):not([data-scheme]) .i-sun { display: block; }
+    :root:not([data-theme]):not([data-scheme]) .i-moon { display: none; }
+  }
+  :root[data-scheme='dark']:not([data-theme]) .i-sun, :root[data-theme='dark'] .i-sun { display: block; }
+  :root[data-scheme='dark']:not([data-theme]) .i-moon, :root[data-theme='dark'] .i-moon { display: none; }
+}

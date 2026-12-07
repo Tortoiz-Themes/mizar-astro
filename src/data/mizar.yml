@@ -1,0 +1,101 @@
+# Everything on your page lives in this one file.
+# Save it, and your page rebuilds (on GitHub Pages, in about a minute).
+
+# About the page itself, for browser tabs, search results and share previews.
+#   title        the tab and search result title (empty = your name below)
+#   description  the line under it in search results and share previews (empty = your profile line)
+#   lang         the page's language code, e.g. en, es, de
+#   url          your page's address. On GitHub Pages you can leave it empty: it's filled in for you.
+site:
+  title: Mizar Hale
+  description: Essays and a weekly letter about doing fewer things well.
+  lang: en
+  url: https://mizar-astro.tortoizthemes.com
+
+# The colour of the main button, link hovers and focus rings: ink | moss | clay
+preset: ink
+
+# Light or dark: auto follows the visitor's device | light | dark
+# Visitors can still switch with the button in the footer.
+color_scheme: auto
+
+# The picture shown when your page is shared on social media: a PNG or JPG, 1200 × 630, in src/assets/.
+# Leave it empty to use your avatar instead (if it's a PNG or JPG; social sites can't show SVG).
+share_image: ../assets/og.png
+
+profile:
+  name: Mizar Hale
+  # A square picture, at least 192 × 192, in src/assets/ (keep the ../assets/ part).
+  # JPG, PNG and WebP are resized for you. Leave it empty to show your initials instead.
+  avatar: ../assets/avatar.svg
+  # One short line under your name. Leave it empty to hide it.
+  line: Essays on slow work · Lisbon
+  # Two or three sentences. *Stars* make words bold, [text](url) makes a link.
+  bio: Writing *The Long Way*, a weekly letter about doing fewer things, better. Before that, ten years as a magazine editor.
+  # The one thing you most want people to do. It shows only when it has both a label and a url;
+  # delete these lines to hide it.
+  button:
+    label: Subscribe to the letter
+    url: https://example.com/subscribe
+
+# Your links, top to bottom.
+#   title  the words on the link (required)
+#   url    where it goes (required): a web address, mailto:you@example.com, tel:+15550100 or a file like /cv.pdf (put it in public/)
+#   group  a word for the small grey line above the title, e.g. Newsletter, Podcast, Shop (optional).
+#          That line also shows where the link goes: the site's domain, the email address or the phone number.
+#   note   one short line under the title (optional)
+#   hidden true keeps the link here but takes it off the page
+links:
+  - group: Newsletter
+    title: Read this week's letter
+    url: https://example.com/letters/41
+    note: On keeping a notebook you never reread
+  - group: Book
+    title: Fewer, Better — out in March
+    url: https://example.com/book
+    note: Pre-order and get the first chapter now
+  - group: Essay
+    title: The case for a slower inbox
+    url: https://example.com/essays/slower-inbox
+  - group: Podcast
+    title: A guest spot on Small Rooms
+    url: https://example.com/podcast/episode-112
+    note: Forty minutes on writing in public
+  - group: Workshop
+    title: Two-day writing workshop, Lisbon
+    url: https://example.com/workshop
+  - title: An old essay I'm keeping for later
+    url: https://example.com/essays/draft
+    hidden: true
+
+# Icons in a row under your profile. icon is one of:
+# instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, website, email
+# Add label: to change what screen readers say.
+social:
+  - icon: instagram
+    url: https://example.com/instagram
+  - icon: bluesky
+    url: https://example.com/bluesky
+  - icon: linkedin
+    url: https://example.com/linkedin
+  - icon: substack
+    url: https://example.com/substack
+  - icon: email
+    url: mailto:hello@example.com
+
+footer:
+  # A short line at the bottom. Leave it empty to hide it.
+  text: Replies to every letter, eventually.
+  # "Theme by Tortoiz Themes". It helps other people find this free theme; set to false to hide it.
+  credit: true
+
+# The few words the theme itself writes. Change them to put your page in another language
+# (and set lang: under site: at the top to match).
+words:
+  skip_link: Skip to links
+  links: Links
+  theme_switch: Light or dark
+  credit: Theme by
+  not_found_title: This page doesn't exist.
+  not_found_text: The link may be old, or mistyped.
+  not_found_button: Back to the links

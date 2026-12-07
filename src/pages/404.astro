@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSettings, href } from '../lib/mizar';
+
+const { words } = await getSettings();
+---
+<Base title="Page not found" noindex>
+  <main class="page" id="main">
+    <p class="eyebrow">404</p>
+    <h1 class="profile__name">{words.not_found_title}</h1>
+    <div class="bio"><p>{words.not_found_text}</p></div>
+    <div class="actions">
+      <a class="pill" href={href('/')}>{words.not_found_button}</a>
+    </div>
+  </main>
+</Base>

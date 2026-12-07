@@ -1,0 +1,5 @@
+/* Mizar's styles, in three layers: tokens (colours, type, spacing), base (reset, focus) and page. */
+@layer tokens, base, page;
+@import './tokens.css';
+@import './base.css';
+@import './page.css';

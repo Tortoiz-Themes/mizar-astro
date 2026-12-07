@@ -1,0 +1,46 @@
+/* Mizar tokens. Every colour is light-dark(light, dark): the page follows the visitor's device,
+   data-scheme (from color_scheme in mizar.yml) or data-theme (the footer switch) forces one.
+   Every text/background pair passes WCAG AA in both modes. */
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    --page: light-dark(#ffffff, #141414);
+    --surface: light-dark(#f7f7f7, #1f1f1f);
+    --ink: light-dark(#242424, #ededed);
+    --muted: light-dark(#6b6b6b, #a3a3a3);
+    --line: light-dark(#f2f2f2, #262626);
+    --line-strong: light-dark(#d9d9d9, #474747);
+
+    /* The preset colour: the main button, link hover, focus ring. Ink is the default. */
+    --brand: light-dark(#191919, #f2f2f2);
+    --on-brand: light-dark(#ffffff, #141414);
+
+    /* --font-serif (Source Serif 4 and its fallbacks) is set by Astro's font settings in astro.config.mjs. */
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    /* Type: phone at 360px → desktop at 1280px */
+    --text-name: clamp(2rem, 1.69rem + 1.39vw, 2.5rem);
+    --text-bio: clamp(1.125rem, 1.08rem + 0.22vw, 1.25rem);
+    --text-title: clamp(1.0625rem, 1.03rem + 0.14vw, 1.125rem);
+    --text-small: 0.875rem;
+    --text-ui: 0.9375rem;
+
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem; --space-24: 6rem;
+
+    --column: 40rem;
+    --gutter: 1.25rem;
+    --tap: 2.75rem;
+    --radius: 0.75rem;
+    --ease: 150ms ease;
+  }
+
+  [data-preset='moss'] { --brand: light-dark(#1e6b3c, #7fc79a); --on-brand: light-dark(#ffffff, #0f1a13); }
+  [data-preset='clay'] { --brand: light-dark(#a3412a, #f2a488); --on-brand: light-dark(#ffffff, #1c100c); }
+
+  :root[data-scheme='light'] { color-scheme: light; }
+  :root[data-scheme='dark'] { color-scheme: dark; }
+  :root[data-theme='light'] { color-scheme: light; }
+  :root[data-theme='dark'] { color-scheme: dark; }
+}

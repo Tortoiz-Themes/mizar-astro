@@ -10,7 +10,8 @@ const settings = parse(readFileSync(new URL('./src/data/mizar.yml', import.meta.
 
 export default defineConfig({
   site: process.env.SITE || settings.site?.url || undefined,
-  base: process.env.BASE_PATH || '/',
+  // Ends in a slash, so the sitemap lists the home page once.
+  base: (process.env.BASE_PATH || '/').replace(/\/?$/, '/'),
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
   // One page: all CSS goes inside it, so there's no stylesheet request at all.
   build: { inlineStylesheets: 'always' },

@@ -6,7 +6,7 @@ Your own Linktree-style page, built with Astro and set up in one YAML file. For 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/screenshot-dark.jpg">
-  <img src=".github/readme/screenshot-light.jpg" alt="Mizar on a desktop screen and a phone: a round avatar, the name Mizar Hale, a short bio, a black Subscribe button, social icons and a list of links with small grey labels.">
+  <img src=".github/readme/screenshot-light.jpg" alt="Mizar on a desktop screen and a phone: a round avatar, the name Mizar, a short bio, a black Subscribe button, social icons and a list of links with small grey labels.">
 </picture>
 
 On 7 December 2026, Google PageSpeed Insights gave the demo 100 for Performance, Accessibility, Best Practices and SEO, on mobile and desktop.
@@ -63,8 +63,8 @@ All of it is in `src/data/mizar.yml`:
 
 ```yaml
 site:
-  title: Mizar Hale        # browser tab and search results (empty = your name)
-  description: Essays and a weekly letter about doing fewer things well.
+  title: Mizar — Link-in-bio theme for Astro   # browser tab and search results (empty = your name)
+  description: A free link-in-bio theme for Astro. A short bio, social icons and all your links on one page.
   lang: en
   url: https://links.example.com   # empty is fine on GitHub Pages
 
@@ -72,10 +72,10 @@ preset: ink            # ink | moss | clay
 color_scheme: auto     # auto follows the visitor | light | dark
 
 profile:
-  name: Mizar Hale
+  name: Mizar
   avatar: ../assets/avatar.svg        # a picture in src/assets/; empty = your initials
-  line: Essays on slow work · Lisbon
-  bio: Writing *The Long Way*, a weekly letter about doing fewer things, better.
+  line: Essays and a weekly letter
+  bio: A weekly letter about doing *fewer things, better*.
   button:                             # your one main link; delete to hide
     label: Subscribe to the letter
     url: https://example.com/subscribe
@@ -145,7 +145,7 @@ Made a page with Mizar? Post the link in **[Show your page](https://github.com/T
 
 ## The footer credit
 
-The footer says "Theme by Tortoiz Themes" with a link. It's how other people find this free theme, so we'd be grateful if you keep it. To remove it, set `credit: false` under `footer:` in `src/data/mizar.yml`.
+The footer says "Theme by Tortoiz Themes" with a link to this repository. It's how other people find this free theme, so we'd be grateful if you keep it. To remove it, set `credit: false` under `footer:` in `src/data/mizar.yml`.
 
 If Mizar saved you time, a star on this repository helps other people find it.
 

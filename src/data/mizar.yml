@@ -7,8 +7,8 @@
 #   lang         the page's language code, e.g. en, es, de
 #   url          your page's address. On GitHub Pages you can leave it empty: it's filled in for you.
 site:
-  title: Mizar Hale
-  description: Essays and a weekly letter about doing fewer things well.
+  title: Mizar — Link-in-bio theme for Astro
+  description: A free link-in-bio theme for Astro. A short bio, social icons and all your links on one page.
   lang: en
   url: https://mizar-astro.tortoizthemes.com
 
@@ -24,14 +24,14 @@ color_scheme: auto
 share_image: ../assets/og.png
 
 profile:
-  name: Mizar Hale
+  name: Mizar
   # A square picture, at least 192 × 192, in src/assets/ (keep the ../assets/ part).
   # JPG, PNG and WebP are resized for you. Leave it empty to show your initials instead.
   avatar: ../assets/avatar.svg
   # One short line under your name. Leave it empty to hide it.
-  line: Essays on slow work · Lisbon
+  line: Essays and a weekly letter
   # Two or three sentences. *Stars* make words bold, [text](url) makes a link.
-  bio: Writing *The Long Way*, a weekly letter about doing fewer things, better. Before that, ten years as a magazine editor.
+  bio: A weekly letter about doing *fewer things, better*. Essays, a book and the odd podcast, all linked below.
   # The one thing you most want people to do. It shows only when it has both a label and a url;
   # delete these lines to hide it.
   button:
@@ -51,18 +51,18 @@ links:
     url: https://example.com/letters/41
     note: On keeping a notebook you never reread
   - group: Book
-    title: Fewer, Better — out in March
+    title: The book — out in March
     url: https://example.com/book
     note: Pre-order and get the first chapter now
   - group: Essay
     title: The case for a slower inbox
     url: https://example.com/essays/slower-inbox
   - group: Podcast
-    title: A guest spot on Small Rooms
+    title: A guest spot on a writing podcast
     url: https://example.com/podcast/episode-112
     note: Forty minutes on writing in public
   - group: Workshop
-    title: Two-day writing workshop, Lisbon
+    title: Two-day writing workshop
     url: https://example.com/workshop
   - title: An old essay I'm keeping for later
     url: https://example.com/essays/draft

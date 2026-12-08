@@ -1,7 +1,7 @@
 {
   "name": "mizar-astro",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Mizar: a free link-in-bio theme for Astro, set up in one YAML file.",
   "license": "MIT",

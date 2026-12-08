@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-12-08)
+
+- The demo page now belongs to "Mizar", with plain sample links, and the tab title reads "Mizar — Link-in-bio theme for Astro". New share picture to match.
+- The footer credit links to this repository instead of the Tortoiz Themes store.
+
 ## 1.0.0 (2026-12-07)
 
 First release: the Mizar link-in-bio theme, ported from Jekyll to Astro 7. It looks exactly like Mizar for Jekyll.

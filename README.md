@@ -29,6 +29,16 @@ Your page is live at `https://your-username.github.io`. Paste that address into 
 - **Your own domain**, like `links.yourname.com`? Add it under **Settings → Pages → Custom domain**. The workflow picks it up on the next build.
 - **Another host** (Netlify, Cloudflare, Vercel)? Connect the repository, use `npm run build` as the build command and `dist` as the output folder, and set `url:` under `site:` in `src/data/mizar.yml` to your page's address.
 
+## Check your page once it's live
+
+Before you share your address, take two minutes:
+
+1. **Open your page.** Every picture, icon and link shows, and the address starts with `https://`.
+2. **Check the share card.** Paste your address into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) or the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/). The card shows your title, description and share picture.
+3. **Test it on a phone, signed out.** Open your page in a private tab and tap every button, icon and link. Each one opens the right public profile, even if the app opens instead of the browser or the site asks visitors to sign in.
+
+The [full checklist](https://tortoizthemes.com/docs/mizar-astro/deploy/#check-your-page-once-its-live) says what to do when something looks wrong.
+
 ## Getting started on your computer
 
 You need [Node.js](https://nodejs.org) 22.12 or newer.

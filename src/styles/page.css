@@ -101,6 +101,29 @@
     transition: transform var(--ease), color var(--ease);
   }
   .link:hover .link__title { color: var(--brand); }
+
+  /* A link with a picture: the picture on the left, the words beside it. */
+  .link--image { grid-template-columns: auto 1fr auto; }
+  .link--image > span { grid-column: 2; }
+  .link--image .link__arrow { grid-column: 3; }
+  .link__image {
+    grid-column: 1; grid-row: 1 / span 3; align-self: center;
+    width: 3.5rem; height: 3.5rem; border-radius: var(--radius);
+    object-fit: cover; background: var(--surface);
+  }
+
+  /* A heading between links. */
+  .links__heading {
+    margin-top: var(--space-12);
+    font-size: var(--text-ui); font-weight: 650; letter-spacing: -0.005em;
+  }
+  .links__heading + .links { margin-top: var(--space-3); }
+
+  /* The QR code page. */
+  .qr { margin-top: var(--space-8); }
+  .qr__code { width: min(100%, 18rem); height: auto; border-radius: var(--radius); background: #fff; }
+  .qr__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); align-items: center; }
+  .qr__actions a:not(.pill) { display: inline-block; padding-block: 0.75rem; text-underline-offset: 0.18em; }
   .link:hover .link__arrow, .link:focus-visible .link__arrow { transform: translateX(3px); color: var(--brand); }
 
   /* 404 page */

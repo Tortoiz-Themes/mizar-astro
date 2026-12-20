@@ -1,12 +1,15 @@
 # Builds your page and publishes it on GitHub Pages every time you change something on main.
 # Turn it on once: Settings → Pages → Build and deployment → Source: GitHub Actions.
 # Your address (and the /repository-name part, if there is one) is passed to Astro for you.
+# It also rebuilds once a day, so live data (newest post, stars, days to go) stays fresh.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *' # every day at 04:23 UTC
 
 permissions:
   contents: read
@@ -28,6 +31,8 @@ jobs:
         env:
           SITE: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Lets the build read GitHub star counts without hitting GitHub's limit for anonymous requests.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
     needs: build

@@ -44,7 +44,16 @@ profile:
 #   group  a word for the small grey line above the title, e.g. Newsletter, Podcast, Shop (optional).
 #          That line also shows where the link goes: the site's domain, the email address or the phone number.
 #   note   one short line under the title (optional)
+#   image  a small square picture on the left, in src/assets/ (keep the ../assets/ part), at least 112 × 112 (optional)
 #   hidden true keeps the link here but takes it off the page
+#
+# A line with only heading: puts a small heading between links, e.g.  - heading: Listen
+#
+# Live data, read each time the page builds (on GitHub Pages, also once a day):
+#   feed       an RSS or Atom address. The link shows your newest post's title and goes to it.
+#              Keep a title and url as well: they're used if the feed can't be read.
+#   countdown  a date like 2027-03-01. The grey line says "12 days to go", then "Today", then nothing.
+#   github     owner/repository, like withastro/astro. The grey line shows its stars.
 links:
   - group: Newsletter
     title: Read this week's letter
@@ -54,23 +63,32 @@ links:
     title: The book — out in March
     url: https://example.com/book
     note: Pre-order and get the first chapter now
+    image: ../assets/link-book.svg
+    countdown: 2027-03-02
   - group: Essay
     title: The case for a slower inbox
     url: https://example.com/essays/slower-inbox
+  - heading: Listen and learn
   - group: Podcast
     title: A guest spot on a writing podcast
     url: https://example.com/podcast/episode-112
     note: Forty minutes on writing in public
+    image: ../assets/link-podcast.svg
   - group: Workshop
     title: Two-day writing workshop
     url: https://example.com/workshop
+    image: ../assets/link-workshop.svg
   - title: An old essay I'm keeping for later
     url: https://example.com/essays/draft
     hidden: true
 
 # Icons in a row under your profile. icon is one of:
-# instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, website, email
-# Add label: to change what screen readers say.
+#   instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify,
+#   facebook, whatsapp, telegram, signal, discord, reddit, pinterest, snapchat, tumblr, pixelfed, twitch, kick,
+#   vimeo, soundcloud, applemusic, applepodcasts, bandcamp, patreon, kofi, buymeacoffee, paypal, gumroad, etsy,
+#   behance, dribbble, figma, gitlab, devto, goodreads, letterboxd, strava, calendly, orcid, googlescholar, rss,
+#   phone, email, website
+# Any other name shows the website globe. Add label: to change what screen readers say.
 social:
   - icon: instagram
     url: https://example.com/instagram
@@ -82,6 +100,19 @@ social:
     url: https://example.com/substack
   - icon: email
     url: mailto:hello@example.com
+
+# A QR code of your page's address, at /qr/ (a page to show or print) and /qr.svg (the file).
+# Nothing links to it from your page. Set to false to leave it out.
+qr: true
+
+# Visitor counts. Mizar sends nothing anywhere unless you fill this in.
+#   provider  plausible | umami | goatcounter | google
+#   id        Plausible: your domain · Umami: the website ID · GoatCounter: your code · Google: G-XXXXXXX
+#   script    only for a self-hosted Plausible, Umami or GoatCounter: the address of its script
+# Google Analytics sets cookies, so in many countries you'd need a cookie banner too.
+analytics:
+#  provider: plausible
+#  id: links.example.com
 
 footer:
   # A short line at the bottom. Leave it empty to hide it.
@@ -99,3 +130,10 @@ words:
   not_found_title: This page doesn't exist.
   not_found_text: The link may be old, or mistyped.
   not_found_button: Back to the links
+  countdown: "{days} days to go"
+  countdown_one: 1 day to go
+  countdown_today: Today
+  stars: "{stars} stars"
+  qr_title: Scan to open this page
+  qr_download: Download the QR code
+  qr_back: Back to the links

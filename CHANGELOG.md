@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 (2026-12-20)
+
+- **Link pictures.** Add `image:` to a link for a small square picture beside it. Photos are cropped and served as WebP.
+- **Headings between links.** A line with only `heading:` starts a new group under a small heading.
+- **50 social icons**, up from 14: Facebook, WhatsApp, Telegram, Discord, Twitch, Patreon, Ko-fi, Bandcamp, Apple Music and more, plus a phone icon.
+- **Live data, read when the site builds:** `feed:` shows your newest post from an RSS or Atom feed, `countdown:` shows the days left to a date, and `github:` shows a repository's stars. If something can't be read, the build carries on with your own words.
+- **Daily rebuild.** The GitHub Pages workflow now also runs once a day, so live data and countdowns stay fresh.
+- **QR code.** Your page's address as a QR code at `/qr/` and `/qr.svg`, to print or show. Turn it off with `qr: false`.
+- **Analytics, if you want it.** Set `analytics:` for Plausible, Umami, GoatCounter or Google Analytics. Off unless you fill it in.
+- **One-click deploy to Netlify or Vercel.** Buttons in the README, and the page's address is picked up from either host on its own.
+- New words under `words:` for the countdown, stars and QR page. Copy them into your file if you've translated the others.
+
 ## 1.0.1 (2026-12-08)
 
 - The demo page now belongs to "Mizar", with plain sample links, and the tab title reads "Mizar — Link-in-bio theme for Astro". New share picture to match.

@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import { getSettings, href } from '../lib/mizar';
+import { qrSvg } from '../lib/qr';
+
+// /qr/: a page with the QR code of your address, for print, slides or a phone held up to a camera.
+// It isn't linked from your page and search engines skip it. Turn it off with qr: false.
+export const getStaticPaths = (async () => {
+  const { qr } = await getSettings();
+  return qr && import.meta.env.SITE ? [{ params: { qr: 'qr' } }] : [];
+}) satisfies GetStaticPaths;
+
+const { profile, words } = await getSettings();
+const code = await qrSvg(Astro.site, import.meta.env.BASE_URL);
+---
+<Base title="QR code" noindex>
+  <main class="page" id="main">
+    <h1 class="profile__name">{profile.name}</h1>
+    <p class="profile__line">{words.qr_title}</p>
+    <div class="qr">
+      <img class="qr__code" src={href('/qr.svg')} alt={code?.url} width="288" height="288" />
+    </div>
+    <div class="qr__actions">
+      <a class="pill" href={href('/qr.svg')} download="qr-code.svg">{words.qr_download}</a>
+      <a href={href('/')}>{words.qr_back}</a>
+    </div>
+  </main>
+</Base>

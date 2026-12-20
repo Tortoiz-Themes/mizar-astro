@@ -1,0 +1,19 @@
+---
+// Visitor counts, only when analytics: is set in mizar.yml. Mizar sends nothing anywhere without it.
+// script: is for a self-hosted Plausible, Umami or GoatCounter; leave it empty for their own service.
+import { getSettings } from '../lib/mizar';
+
+const { analytics: a } = await getSettings();
+const id = a?.id.trim();
+---
+{a && id && a.provider === 'plausible' && <script is:inline defer data-domain={id} src={a.script || 'https://plausible.io/js/script.js'}></script>}
+{a && id && a.provider === 'umami' && <script is:inline defer data-website-id={id} src={a.script || 'https://cloud.umami.is/script.js'}></script>}
+{a && id && a.provider === 'goatcounter' && <script is:inline async data-goatcounter={`https://${id}.goatcounter.com/count`} src={a.script || 'https://gc.zgo.at/count.js'}></script>}
+{
+  a && id && a.provider === 'google' && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`}></script>
+      <script is:inline define:vars={{ id }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',id);</script>
+    </>
+  )
+}

@@ -31,13 +31,29 @@ const settings = defineCollection({
       }),
       links: z
         .array(
-          z.object({
-            title: z.string(),
-            url: z.string(),
-            group: text(),
-            note: text(),
-            hidden: z.boolean().nullish(),
-          }),
+          z
+            .object({
+              // A heading between links: only `heading:` (and `hidden:`) on that line.
+              heading: text(),
+              title: text(),
+              url: text(),
+              group: text(),
+              note: text(),
+              // A small square picture on the left of the link, in src/assets/.
+              image: z.preprocess(empty, image().optional()),
+              // Live data, read when the site builds:
+              // feed      an RSS or Atom address: the link shows your newest post
+              // countdown a date (2027-03-01): the grey line says how many days are left
+              // github    owner/repository: the grey line shows its stars
+              feed: text(),
+              countdown: z.preprocess(empty, z.coerce.date().optional()),
+              github: z
+                .preprocess(empty, z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'use owner/repository, like withastro/astro').optional()),
+              hidden: z.boolean().nullish(),
+            })
+            .refine((l) => l.heading || l.feed || (l.title && l.url), {
+              message: 'each link needs a title and a url (or a feed), or is a heading',
+            }),
         )
         .nullish()
         .transform((v) => v ?? []),
@@ -45,6 +61,16 @@ const settings = defineCollection({
         .array(z.object({ icon: z.string(), url: z.string(), label: text() }))
         .nullish()
         .transform((v) => v ?? []),
+      // Makes /qr/ and /qr.svg: a QR code of your page's address, to print. false turns it off.
+      qr: z.boolean().nullish().transform((v) => v !== false),
+      // Visitor counts from Plausible, Umami, GoatCounter or Google Analytics. Off when empty.
+      analytics: z
+        .object({
+          provider: z.enum(['plausible', 'umami', 'goatcounter', 'google']),
+          id: z.string(),
+          script: text(),
+        })
+        .nullish(),
       footer: z
         .object({ text: text(), credit: z.boolean().nullish() })
         .nullish()
@@ -58,6 +84,13 @@ const settings = defineCollection({
           not_found_title: text("This page doesn't exist."),
           not_found_text: text('The link may be old, or mistyped.'),
           not_found_button: text('Back to the links'),
+          countdown: text('{days} days to go'),
+          countdown_one: text('1 day to go'),
+          countdown_today: text('Today'),
+          stars: text('{stars} stars'),
+          qr_title: text('Scan to open this page'),
+          qr_download: text('Download the QR code'),
+          qr_back: text('Back to the links'),
         })
         .prefault({}),
     }),

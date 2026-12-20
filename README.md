@@ -27,7 +27,11 @@ Your page is live at `https://your-username.github.io`. Paste that address into 
 > Use **Use this template**, not **Fork**. A template gives you a clean copy of your own. A fork stays linked to this repository, so your personal changes can end up as pull requests here.
 
 - **Your own domain**, like `links.yourname.com`? Add it under **Settings → Pages → Custom domain**. The workflow picks it up on the next build.
-- **Another host** (Netlify, Cloudflare, Vercel)? Connect the repository, use `npm run build` as the build command and `dist` as the output folder, and set `url:` under `site:` in `src/data/mizar.yml` to your page's address.
+- **Netlify or Vercel?** One click copies Mizar into your GitHub account and puts it online. Your page's address is picked up for you.
+
+  [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Tortoiz-Themes/mizar-astro) [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTortoiz-Themes%2Fmizar-astro&project-name=mizar&repository-name=mizar)
+
+- **Another host** (Cloudflare or any static host)? Connect the repository, use `npm run build` as the build command and `dist` as the output folder, and set `url:` under `site:` in `src/data/mizar.yml` to your page's address.
 
 ## Check your page once it's live
 
@@ -54,17 +58,21 @@ You need [Node.js](https://nodejs.org) 22.12 or newer.
 - **One file to edit.** Profile, links, icons, colours, page title and the theme's own few words all live in `src/data/mizar.yml`, with a comment on every field.
 - **Typos caught for you.** The settings are checked when the site builds. A misspelt option stops the build with a message that names the field, instead of quietly breaking the page.
 - **Free hosting on GitHub Pages** with the included workflow, or on any static host.
-- **Links that say where they go.** Each link can have a small label ("Newsletter", "Podcast") and a one-line note, and shows the site it leads to.
+- **Links that say where they go.** Each link can have a small label ("Newsletter", "Podcast"), a one-line note and a small picture, and shows the site it leads to. Headings split a long list into groups.
+- **Live data.** A link can show your newest post from an RSS feed, the days left to a launch, or a GitHub repository's stars. It's read when the page builds, and the workflow rebuilds once a day.
+- **A QR code** of your page at `/qr/`, ready to print on a card, a poster or a slide.
+- **50 social icons,** from Instagram, TikTok and YouTube to Patreon, Ko-fi, Bandcamp and Discord.
 - **Three colour presets** (ink, moss, clay), each with a light and a dark version, picked with one line.
 - **Light and dark mode** that follows the visitor's device, with a switch that remembers their choice.
 - **Fast and private.** One small self-hosted font, all CSS inside the page, under 1 KB of JavaScript, and no requests to anyone else's servers. A photo avatar is resized and served as WebP.
 - **Accessible.** Every colour pair passes WCAG AA in both modes, every button is at least 44 px tall, and every icon has a name for screen readers.
 - **Share-ready.** A share picture for social media, a sitemap, robots.txt and structured data that tells search engines who the page is about.
+- **Analytics if you want it.** Plausible, Umami, GoatCounter or Google Analytics with two lines of settings. Off until you add them.
 
 ## What Mizar is not
 
 - **Not a website.** It's one page on purpose. For a blog or portfolio, see [Need more than one page?](#need-more-than-one-page) below.
-- **No analytics, newsletter box or editor built in.** It sends nothing anywhere, so there's no cookie banner to add. You can paste your own analytics snippet into `src/layouts/Base.astro` if you want one.
+- **No newsletter box or editor built in, and no tracking by default.** Out of the box it sends nothing anywhere, so there's no cookie banner to add. Analytics is there only if you switch it on.
 - **Not a hosted service.** Your page lives in your own repository, and you own every file.
 
 ## Edit your page
@@ -95,6 +103,12 @@ links:
     title: Read this week's letter
     url: https://example.com/letters/41
     note: On keeping a notebook you never reread   # optional
+    image: ../assets/letter.jpg       # optional small picture in src/assets/
+  - heading: Listen                   # a small heading between links
+  - group: Blog
+    feed: https://example.com/rss.xml # shows your newest post
+    title: My blog                    # used if the feed can't be read
+    url: https://example.com/blog
   - title: An old essay
     url: https://example.com/essays/draft
     hidden: true                      # stays in the file, off the page
@@ -107,7 +121,12 @@ social:
 ```
 
 - **Links** can go to a web page, an email address (`mailto:you@example.com`), a phone number (`tel:+15550100`) or a file you put in `public/` (`/cv.pdf`).
-- **Social icons:** instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, website and email. Any other name shows a globe. Add `label:` to change what screen readers say.
+- **Link pictures:** set `image:` to a square picture (at least 112 × 112) in `src/assets/`, like `../assets/letter.jpg`. It's cropped and served as WebP.
+- **Headings:** a line with only `heading:` starts a new group of links under a small heading.
+- **Live data:** `feed:` (an RSS or Atom address) shows your newest post, `countdown:` (a date like `2027-03-01`) shows "12 days to go", and `github:` (`owner/repository`) shows the stars. If something can't be read, the link keeps your own words and the build carries on.
+- **QR code:** open `/qr/` on your page to show or download it. Set `qr: false` to leave it out.
+- **Social icons:** instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, facebook, whatsapp, telegram, signal, discord, reddit, pinterest, snapchat, tumblr, pixelfed, twitch, kick, vimeo, soundcloud, applemusic, applepodcasts, bandcamp, patreon, kofi, buymeacoffee, paypal, gumroad, etsy, behance, dribbble, figma, gitlab, devto, goodreads, letterboxd, strava, calendly, orcid, googlescholar, rss, phone, email and website. Any other name shows a globe. Add `label:` to change what screen readers say.
+- **Analytics:** fill in `analytics:` with `provider:` (plausible, umami, goatcounter or google) and `id:`. Google Analytics sets cookies, so in many countries you'd need a cookie banner too.
 - **Bio:** `*stars*` make words bold and `[text](https://…)` makes a link. A blank line starts a new paragraph.
 - **Your photo:** put a square picture (at least 192 × 192, JPG, PNG or WebP) in `src/assets/` and set `avatar:` to `../assets/your-photo.jpg`. It's resized and served as WebP for you.
 - **Share picture:** set `share_image:` to a 1200 × 630 JPG or PNG in `src/assets/`. Leave it empty and your avatar is used instead (unless it's an SVG, which social sites can't show).
@@ -124,7 +143,7 @@ social:
 - Astro content collections with a Zod schema for the settings file (`src/content.config.ts`).
 - `astro:assets` for the avatar and share picture, and Astro's font settings for Source Serif 4.
 - Plain CSS in cascade layers (`src/styles/`), inlined into the page at build.
-- `@astrojs/sitemap` for the sitemap.
+- `@astrojs/sitemap` for the sitemap, and `qrcode` for the QR code.
 - A GitHub Pages workflow using the official `withastro/action`.
 
 ## Project structure
@@ -132,12 +151,13 @@ social:
 ```text
 src/
   data/mizar.yml        everything on your page
-  assets/               avatar, share picture, font
+  assets/               avatar, share picture, link pictures, font
   pages/index.astro     the page
   pages/404.astro       the "not found" page
+  pages/[qr].astro      the QR code page (and [qr].svg.ts, the file)
   layouts/Base.astro    <head>, footer and the light/dark switch
-  components/           Seo.astro, ThemeSwitch.astro
-  lib/                  settings helpers and the social icons
+  components/           Seo.astro, ThemeSwitch.astro, Analytics.astro
+  lib/                  settings helpers, social icons, live data and the QR code
   styles/               tokens.css, base.css, page.css
   content.config.ts     the checks for mizar.yml
 public/                 favicon, and any files you link to

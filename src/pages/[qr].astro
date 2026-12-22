@@ -19,10 +19,12 @@ const code = await qrSvg(Astro.site, import.meta.env.BASE_URL);
     <h1 class="profile__name">{profile.name}</h1>
     <p class="profile__line">{words.qr_title}</p>
     <div class="qr">
-      <img class="qr__code" src={href('/qr.svg')} alt={code?.url} width="288" height="288" />
+      <img class="qr__code" src={href('/qr.svg')} alt="QR code" width="288" height="288" />
+      <p class="qr__address">{code?.address}</p>
     </div>
     <div class="qr__actions">
       <a class="pill" href={href('/qr.svg')} download="qr-code.svg">{words.qr_download}</a>
+      <a href={href('/qr-card.svg')} download="qr-code-with-address.svg">{words.qr_download_card}</a>
       <a href={href('/')}>{words.qr_back}</a>
     </div>
   </main>

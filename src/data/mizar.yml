@@ -101,14 +101,16 @@ social:
   - icon: email
     url: mailto:hello@example.com
 
-# A QR code of your page's address, at /qr/ (a page to show or print) and /qr.svg (the file).
+# A QR code of your page's address, at /qr/ (a page to show or print), /qr.svg (the file) and
+# /qr-card.svg (the code with your address written under it).
 # Nothing links to it from your page. Set to false to leave it out.
 qr: true
 
-# Visitor counts. Mizar sends nothing anywhere unless you fill this in.
+# Visitor counts, and clicks on each link, button and icon. Mizar sends nothing anywhere unless you fill this in.
 #   provider  plausible | umami | goatcounter | google
 #   id        Plausible: your domain · Umami: the website ID · GoatCounter: your code · Google: G-XXXXXXX
 #   script    only for a self-hosted Plausible, Umami or GoatCounter: the address of its script
+#             (Plausible: the one ending in script.tagged-events.js, which counts clicks)
 # Google Analytics sets cookies, so in many countries you'd need a cookie banner too.
 analytics:
 #  provider: plausible
@@ -136,4 +138,5 @@ words:
   stars: "{stars} stars"
   qr_title: Scan to open this page
   qr_download: Download the QR code
+  qr_download_card: Download with the address
   qr_back: Back to the links

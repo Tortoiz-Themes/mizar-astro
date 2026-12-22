@@ -3,9 +3,11 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { getSettings, href, destination, initials, bioHtml } from '../lib/mizar';
 import { icons } from '../lib/icons';
+import { clickNames } from '../lib/clicks';
 import { latestPost, githubStars, daysUntil } from '../lib/live';
 
 const { site, profile, links, social, words } = await getSettings();
+const click = await clickNames();
 
 // Fill in live data (newest post, stars, days left), then split the list at each heading.
 const fill = (template: string, key: string, value: string) => template.replace(`{${key}}`, value);
@@ -29,7 +31,8 @@ const resolved = await Promise.all(
         else if (days === 1) extra.push(words.countdown_one);
         else if (days > 1) extra.push(fill(words.countdown, 'days', String(days)));
       }
-      return { kind: 'link' as const, ...l, title, url, extra };
+      // Counted under your own title, not the newest post's, so a feed's clicks stay in one row.
+      return { kind: 'link' as const, ...l, title, url, extra, click: click(l.title || l.group || title) };
     }),
 );
 type Link = Extract<Exclude<(typeof resolved)[number], undefined>, { kind: 'link' }>;
@@ -41,6 +44,7 @@ for (const item of resolved) {
 // A heading with no links under it is left out.
 const shown = sections.filter((s) => s.links.length > 0);
 const button = profile.button?.label && profile.button?.url ? profile.button : undefined;
+const buttonClick = click(button?.label ?? '');
 ---
 <Base>
   {shown.length > 0 && <a class="skip-link" href="#links">{words.skip_link}</a>}
@@ -64,15 +68,16 @@ const button = profile.button?.label && profile.button?.url ? profile.button : u
     {
       (button || social.length > 0) && (
         <div class="actions">
-          {button && <a class="pill" href={href(button.url)}>{button.label}</a>}
+          {button && <a class:list={['pill', buttonClick.class]} href={href(button.url)} {...buttonClick.attrs}>{button.label}</a>}
           {social.length > 0 && (
             <ul class="social" role="list">
               {social.map((s) => {
                 const icon = icons[s.icon] ?? icons.website;
                 const name = s.label || icon.label;
+                const c = click(name);
                 return (
                   <li>
-                    <a class="social__link" href={href(s.url)} aria-label={name} title={name} set:html={icon.svg} />
+                    <a class:list={['social__link', c.class]} href={href(s.url)} aria-label={name} title={name} {...c.attrs} set:html={icon.svg} />
                   </li>
                 );
               })}
@@ -95,7 +100,7 @@ const button = profile.button?.label && profile.button?.url ? profile.button : u
                   const kicker = [l.group, destination(l.url), ...l.extra].filter(Boolean).join(' · ');
                   return (
                     <li>
-                      <a class:list={['link', l.image && 'link--image']} href={href(l.url)}>
+                      <a class:list={['link', l.image && 'link--image', l.click.class]} href={href(l.url)} {...l.click.attrs}>
                         {l.image && (
                           <Image class="link__image" src={l.image} alt="" width={56} height={56} densities={l.image.format === 'svg' ? undefined : [1, 2]} />
                         )}

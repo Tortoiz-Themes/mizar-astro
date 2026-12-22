@@ -122,6 +122,7 @@
   /* The QR code page. */
   .qr { margin-top: var(--space-8); }
   .qr__code { width: min(100%, 18rem); height: auto; border-radius: var(--radius); background: #fff; }
+  .qr__address { margin-top: var(--space-4); font-weight: 700; overflow-wrap: anywhere; }
   .qr__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); align-items: center; }
   .qr__actions a:not(.pill) { display: inline-block; padding-block: 0.75rem; text-underline-offset: 0.18em; }
   .link:hover .link__arrow, .link:focus-visible .link__arrow { transform: translateX(3px); color: var(--brand); }

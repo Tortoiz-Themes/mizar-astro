@@ -61,9 +61,9 @@ const settings = defineCollection({
         .array(z.object({ icon: z.string(), url: z.string(), label: text() }))
         .nullish()
         .transform((v) => v ?? []),
-      // Makes /qr/ and /qr.svg: a QR code of your page's address, to print. false turns it off.
+      // Makes /qr/, /qr.svg and /qr-card.svg: a QR code of your page's address, to print. false turns it off.
       qr: z.boolean().nullish().transform((v) => v !== false),
-      // Visitor counts from Plausible, Umami, GoatCounter or Google Analytics. Off when empty.
+      // Visitor and click counts from Plausible, Umami, GoatCounter or Google Analytics. Off when empty.
       analytics: z
         .object({
           provider: z.enum(['plausible', 'umami', 'goatcounter', 'google']),
@@ -90,6 +90,7 @@ const settings = defineCollection({
           stars: text('{stars} stars'),
           qr_title: text('Scan to open this page'),
           qr_download: text('Download the QR code'),
+          qr_download_card: text('Download with the address'),
           qr_back: text('Back to the links'),
         })
         .prefault({}),

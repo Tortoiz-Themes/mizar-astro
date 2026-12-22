@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 (2026-12-22)
+
+- **Click counts.** With `analytics:` on, Plausible, Umami and GoatCounter now count clicks on your button, social icons and links by name, such as "Instagram". Google Analytics counts clicks to other sites by address, on its own.
+- **Your address beside the QR code.** `/qr/` shows it as text, and the new `/qr-card.svg` has the code with the address written under it, so people whose camera won't scan it can type it instead. `/qr.svg` is still the code alone.
+- Plausible now loads its `script.tagged-events.js`. If you host Plausible yourself and set `script:`, change the end of that address to match, or clicks won't be counted.
+- New word under `words:`: `qr_download_card`. Copy it into your file if you've translated the others.
+
 ## 1.1.0 (2026-12-20)
 
 - **Link pictures.** Add `image:` to a link for a small square picture beside it. Photos are cropped and served as WebP.

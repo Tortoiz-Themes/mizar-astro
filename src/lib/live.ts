@@ -87,3 +87,8 @@ export function daysUntil(date: Date) {
   const today = Math.floor(Date.now() / day);
   return Math.floor(date.getTime() / day) - today;
 }
+
+/** Whether a link with from: and until: shows today. Both days are included. */
+export function isOn(from?: Date, until?: Date) {
+  return (!from || daysUntil(from) <= 0) && (!until || daysUntil(until) >= 0);
+}

@@ -4,16 +4,16 @@ import Base from '../layouts/Base.astro';
 import { getSettings, href, destination, initials, bioHtml } from '../lib/mizar';
 import { icons } from '../lib/icons';
 import { clickNames } from '../lib/clicks';
-import { latestPost, githubStars, daysUntil } from '../lib/live';
+import { latestPost, githubStars, daysUntil, isOn } from '../lib/live';
 
-const { site, profile, links, social, words } = await getSettings();
+const { site, profile, links, social, contact, words } = await getSettings();
 const click = await clickNames();
 
 // Fill in live data (newest post, stars, days left), then split the list at each heading.
 const fill = (template: string, key: string, value: string) => template.replace(`{${key}}`, value);
 const resolved = await Promise.all(
   links
-    .filter((l) => !l.hidden)
+    .filter((l) => !l.hidden && isOn(l.from, l.until))
     .map(async (l) => {
       if (l.heading) return { kind: 'heading' as const, heading: l.heading };
       const post = l.feed ? await latestPost(l.feed) : undefined;
@@ -45,6 +45,7 @@ for (const item of resolved) {
 const shown = sections.filter((s) => s.links.length > 0);
 const button = profile.button?.label && profile.button?.url ? profile.button : undefined;
 const buttonClick = click(button?.label ?? '');
+const contactClick = click(words.save_contact);
 ---
 <Base>
   {shown.length > 0 && <a class="skip-link" href="#links">{words.skip_link}</a>}
@@ -66,9 +67,10 @@ const buttonClick = click(button?.label ?? '');
     {profile.bio && <div class="bio" set:html={bioHtml(profile.bio)} />}
 
     {
-      (button || social.length > 0) && (
+      (button || contact || social.length > 0) && (
         <div class="actions">
           {button && <a class:list={['pill', buttonClick.class]} href={href(button.url)} {...buttonClick.attrs}>{button.label}</a>}
+          {contact && <a class:list={['pill', 'pill--line', contactClick.class]} href={href('/contact.vcf')} {...contactClick.attrs}>{words.save_contact}</a>}
           {social.length > 0 && (
             <ul class="social" role="list">
               {social.map((s) => {
@@ -77,7 +79,7 @@ const buttonClick = click(button?.label ?? '');
                 const c = click(name);
                 return (
                   <li>
-                    <a class:list={['social__link', c.class]} href={href(s.url)} aria-label={name} title={name} {...c.attrs} set:html={icon.svg} />
+                    <a class:list={['social__link', c.class]} href={href(s.url)} rel={s.url.includes('://') ? 'me' : undefined} aria-label={name} title={name} {...c.attrs} set:html={icon.svg} />
                   </li>
                 );
               })}

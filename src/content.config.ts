@@ -50,9 +50,15 @@ const settings = defineCollection({
               github: z
                 .preprocess(empty, z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'use owner/repository, like withastro/astro').optional()),
               hidden: z.boolean().nullish(),
+              // The first and last day the link shows, like 2027-03-01.
+              from: z.preprocess(empty, z.coerce.date().optional()),
+              until: z.preprocess(empty, z.coerce.date().optional()),
             })
             .refine((l) => l.heading || l.feed || (l.title && l.url), {
               message: 'each link needs a title and a url (or a feed), or is a heading',
+            })
+            .refine((l) => !l.from || !l.until || l.from <= l.until, {
+              message: 'until is before from, so this link would never show',
             }),
         )
         .nullish()
@@ -61,6 +67,20 @@ const settings = defineCollection({
         .array(z.object({ icon: z.string(), url: z.string(), label: text() }))
         .nullish()
         .transform((v) => v ?? []),
+      // The "Save my contact" button and /contact.vcf, the file it opens. Off when empty.
+      contact: z
+        .object({
+          name: text(),
+          // YAML reads an unquoted +15550100 as a number and drops the plus.
+          phone: z.preprocess(empty, z.string({ error: 'put the phone number in quotes, like "+15550100"' }).optional()),
+          email: text(),
+          company: text(),
+          job: text(),
+          website: text(),
+        })
+        .nullish()
+        .transform((v) => v ?? undefined)
+        .refine((c) => !c || c.phone || c.email, { message: 'contact needs a phone or an email' }),
       // Makes /qr/, /qr.svg and /qr-card.svg: a QR code of your page's address, to print. false turns it off.
       qr: z.boolean().nullish().transform((v) => v !== false),
       // Visitor and click counts from Plausible, Umami, GoatCounter or Google Analytics. Off when empty.
@@ -84,6 +104,7 @@ const settings = defineCollection({
           not_found_title: text("This page doesn't exist."),
           not_found_text: text('The link may be old, or mistyped.'),
           not_found_button: text('Back to the links'),
+          save_contact: text('Save my contact'),
           countdown: text('{days} days to go'),
           countdown_one: text('1 day to go'),
           countdown_today: text('Today'),

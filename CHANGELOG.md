@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 (2026-12-23)
+
+- **Scheduled links.** Add `from:` and `until:` dates to a link and it shows only between them, both days included. The daily rebuild on GitHub Pages puts it up and takes it down for you.
+- **"Save my contact" button.** Fill in `contact:` with a phone or an email, and a second button opens a contact card (`/contact.vcf`) people can add to their phone. Off unless you fill it in.
+- **Verified on Mastodon.** Social icons now carry `rel="me"`, so Mastodon can show your page as a verified link on your profile.
+- New word under `words:`: `save_contact`. Copy it into your file if you've translated the others.
+
 ## 1.2.0 (2026-12-22)
 
 - **Click counts.** With `analytics:` on, Plausible, Umami and GoatCounter now count clicks on your button, social icons and links by name, such as "Instagram". Google Analytics counts clicks to other sites by address, on its own.

@@ -61,6 +61,8 @@ You need [Node.js](https://nodejs.org) 22.12 or newer.
 - **Links that say where they go.** Each link can have a small label ("Newsletter", "Podcast"), a one-line note and a small picture, and shows the site it leads to. Headings split a long list into groups.
 - **Live data.** A link can show your newest post from an RSS feed, the days left to a launch, or a GitHub repository's stars. It's read when the page builds, and the workflow rebuilds once a day.
 - **A QR code** of your page at `/qr/`, with your address written under it for anyone who can't scan it. Ready to print on a card, a poster or a slide.
+- **Scheduled links.** Give a link a first and a last day, and the daily rebuild puts it up and takes it down for you.
+- **A "Save my contact" button,** if you want it. It opens a contact card people can add to their phone.
 - **50 social icons,** from Instagram, TikTok and YouTube to Patreon, Ko-fi, Bandcamp and Discord.
 - **Three colour presets** (ink, moss, clay), each with a light and a dark version, picked with one line.
 - **Light and dark mode** that follows the visitor's device, with a switch that remembers their choice.
@@ -123,9 +125,11 @@ social:
 - **Links** can go to a web page, an email address (`mailto:you@example.com`), a phone number (`tel:+15550100`) or a file you put in `public/` (`/cv.pdf`).
 - **Link pictures:** set `image:` to a square picture (at least 112 × 112) in `src/assets/`, like `../assets/letter.jpg`. It's cropped and served as WebP.
 - **Headings:** a line with only `heading:` starts a new group of links under a small heading.
+- **Scheduled links:** `from:` and `until:` (dates like `2027-03-01`) set the first and last day a link shows. GitHub Pages rebuilds the page once a day, so it changes by itself.
+- **Contact card:** fill in `contact:` with a `phone:` (in quotes, like `"+1 555 0100"`) or an `email:`, and a "Save my contact" button shows beside your main one. Anyone can read what you put there.
 - **Live data:** `feed:` (an RSS or Atom address) shows your newest post, `countdown:` (a date like `2027-03-01`) shows "12 days to go", and `github:` (`owner/repository`) shows the stars. If something can't be read, the link keeps your own words and the build carries on.
 - **QR code:** open `/qr/` on your page to show or download it. For print, pick **Download with the address**. Set `qr: false` to leave it out.
-- **Social icons:** instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, facebook, whatsapp, telegram, signal, discord, reddit, pinterest, snapchat, tumblr, pixelfed, twitch, kick, vimeo, soundcloud, applemusic, applepodcasts, bandcamp, patreon, kofi, buymeacoffee, paypal, gumroad, etsy, behance, dribbble, figma, gitlab, devto, goodreads, letterboxd, strava, calendly, orcid, googlescholar, rss, phone, email and website. Any other name shows a globe. Add `label:` to change what screen readers say.
+- **Social icons:** instagram, x, threads, bluesky, mastodon, linkedin, youtube, tiktok, github, medium, substack, spotify, facebook, whatsapp, telegram, signal, discord, reddit, pinterest, snapchat, tumblr, pixelfed, twitch, kick, vimeo, soundcloud, applemusic, applepodcasts, bandcamp, patreon, kofi, buymeacoffee, paypal, gumroad, etsy, behance, dribbble, figma, gitlab, devto, goodreads, letterboxd, strava, calendly, orcid, googlescholar, rss, phone, email and website. Any other name shows a globe. Add `label:` to change what screen readers say. Each web link carries `rel="me"`, so Mastodon can verify your page.
 - **Analytics:** fill in `analytics:` with `provider:` (plausible, umami, goatcounter or google) and `id:`. It counts visits, and clicks on each link by name (Google: by address). Google Analytics sets cookies, so in many countries you'd need a cookie banner too.
 - **Bio:** `*stars*` make words bold and `[text](https://…)` makes a link. A blank line starts a new paragraph.
 - **Your photo:** put a square picture (at least 192 × 192, JPG, PNG or WebP) in `src/assets/` and set `avatar:` to `../assets/your-photo.jpg`. It's resized and served as WebP for you.
@@ -155,9 +159,10 @@ src/
   pages/index.astro     the page
   pages/404.astro       the "not found" page
   pages/[qr].astro      the QR code page (and [qr].svg.ts and [qr]-card.svg.ts, the files)
+  pages/[contact].vcf.ts  the contact card file
   layouts/Base.astro    <head>, footer and the light/dark switch
   components/           Seo.astro, ThemeSwitch.astro, Analytics.astro
-  lib/                  settings helpers, social icons, live data and the QR code
+  lib/                  settings helpers, social icons, live data, the QR code and the contact card
   styles/               tokens.css, base.css, page.css
   content.config.ts     the checks for mizar.yml
 public/                 favicon, and any files you link to

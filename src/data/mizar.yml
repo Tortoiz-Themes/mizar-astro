@@ -46,6 +46,8 @@ profile:
 #   note   one short line under the title (optional)
 #   image  a small square picture on the left, in src/assets/ (keep the ../assets/ part), at least 112 × 112 (optional)
 #   hidden true keeps the link here but takes it off the page
+#   from   the first day the link shows, like 2027-03-01 (optional)
+#   until  the last day it shows (optional). The page checks the date each time it builds: on GitHub Pages, once a day.
 #
 # A line with only heading: puts a small heading between links, e.g.  - heading: Listen
 #
@@ -101,6 +103,17 @@ social:
   - icon: email
     url: mailto:hello@example.com
 
+# A "Save my contact" button beside your main button. It opens a contact card people can add to their phone.
+# Off until you fill in a phone or an email. Anyone can read what you put here, so use details you're happy to share.
+#   phone    with the country code, in quotes, like "+1 555 0100"
+#   email    your email address
+#   company, job  optional
+#   name     optional (empty = your profile name)
+#   website  optional (empty = this page)
+contact:
+#  phone: "+1 555 0100"
+#  email: you@example.com
+
 # A QR code of your page's address, at /qr/ (a page to show or print), /qr.svg (the file) and
 # /qr-card.svg (the code with your address written under it).
 # Nothing links to it from your page. Set to false to leave it out.
@@ -132,6 +145,7 @@ words:
   not_found_title: This page doesn't exist.
   not_found_text: The link may be old, or mistyped.
   not_found_button: Back to the links
+  save_contact: Save my contact
   countdown: "{days} days to go"
   countdown_one: 1 day to go
   countdown_today: Today

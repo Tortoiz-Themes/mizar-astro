@@ -61,6 +61,8 @@
     transition: opacity var(--ease);
   }
   .pill:hover { opacity: 0.86; }
+  .pill--line { padding-block: calc(0.75rem - 1px); background: none; color: var(--ink); border: 1px solid var(--line-strong); }
+  .pill--line:hover { opacity: 1; border-color: var(--brand); color: var(--brand); }
   @media (max-width: 29.99rem) { .pill { flex: 1 1 100%; } }
 
   .social { display: flex; flex-wrap: wrap; gap: var(--space-2); }

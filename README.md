@@ -62,6 +62,7 @@ You need [Node.js](https://nodejs.org) 22.12 or newer.
 - **Live data.** A link can show your newest post from an RSS feed, the days left to a launch, or a GitHub repository's stars. It's read when the page builds, and the workflow rebuilds once a day.
 - **A QR code** of your page at `/qr/`, with your address written under it for anyone who can't scan it. Ready to print on a card, a poster or a slide.
 - **Scheduled links.** Give a link a first and a last day, and the daily rebuild puts it up and takes it down for you.
+- **Launch mode.** One setting sends every visitor straight to a new book, a sale or an event, then your page comes back by itself.
 - **A "Save my contact" button,** if you want it. It opens a contact card people can add to their phone.
 - **50 social icons,** from Instagram, TikTok and YouTube to Patreon, Ko-fi, Bandcamp and Discord.
 - **Three colour presets** (ink, moss, clay), each with a light and a dark version, picked with one line.
@@ -126,6 +127,7 @@ social:
 - **Link pictures:** set `image:` to a square picture (at least 112 × 112) in `src/assets/`, like `../assets/letter.jpg`. It's cropped and served as WebP.
 - **Headings:** a line with only `heading:` starts a new group of links under a small heading.
 - **Scheduled links:** `from:` and `until:` (dates like `2027-03-01`) set the first and last day a link shows. GitHub Pages rebuilds the page once a day, so it changes by itself.
+- **Launch mode:** fill in `launch:` with a `url:` and every visitor goes there. `from:` and `until:` (dates like `2027-03-01`) are optional. To see your own page meanwhile, add `?stay` to its address.
 - **Contact card:** fill in `contact:` with a `phone:` (in quotes, like `"+1 555 0100"`) or an `email:`, and a "Save my contact" button shows beside your main one. Anyone can read what you put there.
 - **Live data:** `feed:` (an RSS or Atom address) shows your newest post, `countdown:` (a date like `2027-03-01`) shows "12 days to go", and `github:` (`owner/repository`) shows the stars. If something can't be read, the link keeps your own words and the build carries on.
 - **QR code:** open `/qr/` on your page to show or download it. For print, pick **Download with the address**. Set `qr: false` to leave it out.

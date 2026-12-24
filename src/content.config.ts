@@ -67,6 +67,17 @@ const settings = defineCollection({
         .array(z.object({ icon: z.string(), url: z.string(), label: text() }))
         .nullish()
         .transform((v) => v ?? []),
+      // Launch mode: sends every visitor to one address for a while. Off when empty.
+      launch: z
+        .object({
+          url: text(),
+          from: z.preprocess(empty, z.coerce.date().optional()),
+          until: z.preprocess(empty, z.coerce.date().optional()),
+        })
+        .nullish()
+        .transform((v) => (v?.url ? { ...v, url: v.url.trim() } : undefined))
+        .refine((v) => !v || /^https?:\/\/[^/]/.test(v.url), { message: 'needs a full web address, starting with https://' })
+        .refine((v) => !v?.from || !v.until || v.from <= v.until, { message: 'until is before from, so it would never start' }),
       // The "Save my contact" button and /contact.vcf, the file it opens. Off when empty.
       contact: z
         .object({

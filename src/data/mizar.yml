@@ -103,6 +103,16 @@ social:
   - icon: email
     url: mailto:hello@example.com
 
+# Launch mode: sends every visitor straight to one address for a while, such as a new book or a big sale.
+# Your page comes back by itself after the last day. Off until you fill in a url.
+#   url    a full web address
+#   from   the first day, like 2027-03-01 (optional; empty = now)
+#   until  the last day (optional; empty = until you remove it)
+# To see your own page while it's on, add ?stay to its address.
+launch:
+#  url: https://example.com/book
+#  until: 2027-03-08
+
 # A "Save my contact" button beside your main button. It opens a contact card people can add to their phone.
 # Off until you fill in a phone or an email. Anyone can read what you put here, so use details you're happy to share.
 #   phone    with the country code, in quotes, like "+1 555 0100"

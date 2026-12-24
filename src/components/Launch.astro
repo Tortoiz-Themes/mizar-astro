@@ -1,0 +1,11 @@
+---
+// Launch mode: while launch: is set in mizar.yml, every visitor to the home page goes to one address.
+// The dates are checked in the browser, so it starts and stops on time without a rebuild.
+// Add ?stay to your page's address to see the page itself. The page fades back in after 3 seconds
+// in case the address opens a download or an app instead of a page.
+import { getSettings } from '../lib/mizar';
+
+const { launch } = await getSettings();
+const day = (date?: Date) => date?.toISOString().slice(0, 10);
+---
+{launch && <script is:inline data-url={launch.url} data-from={day(launch.from)} data-until={day(launch.until)}>(function(d,h){var u=d.url,n=Date.now(),here=location.href.split(/[?#]/)[0];if(n<Date.parse(d.from)||n>=Date.parse(d.until)+864e5||/[?&]stay\b/.test(location.search)||new URL(u).href.split(/[?#]/)[0]===here)return;h.style.opacity=0;setTimeout(function(){h.style.opacity=''},3000);location.replace(u)})(document.currentScript.dataset,document.documentElement)</script>}

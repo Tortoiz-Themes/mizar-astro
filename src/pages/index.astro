@@ -59,7 +59,7 @@ const contactClick = click(words.save_contact);
         )
       }
       <div class="profile__text">
-        <h1 class="profile__name">{profile.name}</h1>
+        <h1 class="profile__name">{profile.name}{profile.badge && <>&nbsp;<svg class="profile__badge" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2A4.7 4.7 0 0 1 19.07 4.93A4.7 4.7 0 0 1 22 12A4.7 4.7 0 0 1 19.07 19.07A4.7 4.7 0 0 1 12 22A4.7 4.7 0 0 1 4.93 19.07A4.7 4.7 0 0 1 2 12A4.7 4.7 0 0 1 4.93 4.93A4.7 4.7 0 0 1 12 2Z"/><path class="profile__check" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m8 12.4 2.8 2.8 5.4-5.8"/></svg></>}</h1>
         {profile.line && <p class="profile__line">{profile.line}</p>}
       </div>
     </header>

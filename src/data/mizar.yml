@@ -25,6 +25,8 @@ share_image: ../assets/og.png
 
 profile:
   name: Mizar
+  # true puts a small tick badge after your name, in your preset's colour. It's decoration: nobody checks it.
+  badge: false
   # A square picture, at least 192 × 192, in src/assets/ (keep the ../assets/ part).
   # JPG, PNG and WebP are resized for you. Leave it empty to show your initials instead.
   avatar: ../assets/avatar.svg

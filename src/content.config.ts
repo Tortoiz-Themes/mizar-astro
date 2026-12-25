@@ -24,6 +24,8 @@ const settings = defineCollection({
       share_image: z.preprocess(empty, image().optional()),
       profile: z.object({
         name: z.string(),
+        // A decorative tick after the name.
+        badge: z.boolean().nullish(),
         avatar: z.preprocess(empty, image().optional()),
         line: text(),
         bio: text(),

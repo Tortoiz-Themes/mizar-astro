@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 (2026-12-25)
+
+- **A badge after your name.** Set `badge: true` under `profile:` for a small tick in your preset's colour. Off unless you turn it on.
+- It's decoration, and screen readers skip it. To prove a page is yours, use the Mastodon verification from 1.3.0.
+
 ## 1.4.0 (2026-12-24)
 
 - **Launch mode.** Fill in `launch:` with one address and every visitor goes straight there, for a new book, a sale or an event. Your page comes back by itself after the last day. Off unless you fill it in.

@@ -1,0 +1,12 @@
+Mizar is under the MIT License (see LICENSE).
+
+What this licence covers
+
+- All code, layouts, styles and demo content in this repository.
+- The demo avatar (src/assets/avatar.svg), the share picture (src/assets/og.png) and the favicon.
+
+Not covered:
+- The Source Serif 4 font in src/assets/fonts/ is by Adobe, used under the SIL Open Font
+  License 1.1 (src/assets/fonts/OFL.txt).
+- The brand icons in src/lib/icons.ts come from Simple Icons (simpleicons.org, CC0).
+  The brands themselves are trademarks of their owners.

@@ -88,7 +88,13 @@ export function daysUntil(date: Date) {
   return Math.floor(date.getTime() / day) - today;
 }
 
+/** A date as 2027-03-01, for the page's data attributes. */
+export const day = (date?: Date) => date?.toISOString().slice(0, 10);
+
+/** Whether a link's last day has passed. */
+export const isOver = (until?: Date) => until !== undefined && daysUntil(until) < 0;
+
 /** Whether a link with from: and until: shows today. Both days are included. */
 export function isOn(from?: Date, until?: Date) {
-  return (!from || daysUntil(from) <= 0) && (!until || daysUntil(until) >= 0);
+  return (!from || daysUntil(from) <= 0) && !isOver(until);
 }

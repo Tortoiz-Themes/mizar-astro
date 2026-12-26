@@ -51,6 +51,8 @@ const settings = defineCollection({
               countdown: z.preprocess(empty, z.coerce.date().optional()),
               github: z
                 .preprocess(empty, z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'use owner/repository, like withastro/astro').optional()),
+              // Makes this link stand out from the others.
+              featured: z.boolean().nullish(),
               hidden: z.boolean().nullish(),
               // The first and last day the link shows, like 2027-03-01.
               from: z.preprocess(empty, z.coerce.date().optional()),

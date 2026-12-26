@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import { getSettings, href, destination, initials, bioHtml } from '../lib/mizar';
 import { icons } from '../lib/icons';
 import { clickNames } from '../lib/clicks';
-import { latestPost, githubStars, daysUntil, isOn } from '../lib/live';
+import { latestPost, githubStars, daysUntil, isOn, isOver, day } from '../lib/live';
 
 const { site, profile, links, social, contact, words } = await getSettings();
 const click = await clickNames();
@@ -13,9 +13,11 @@ const click = await clickNames();
 const fill = (template: string, key: string, value: string) => template.replace(`{${key}}`, value);
 const resolved = await Promise.all(
   links
-    .filter((l) => !l.hidden && isOn(l.from, l.until))
+    .filter((l) => !l.hidden && !isOver(l.until))
     .map(async (l) => {
-      if (l.heading) return { kind: 'heading' as const, heading: l.heading };
+      // Dated links are in the page with their dates, and the visitor's browser shows them on the right days.
+      const dates = { 'data-from': day(l.from), 'data-until': day(l.until), hidden: !isOn(l.from, l.until) };
+      if (l.heading) return { kind: 'heading' as const, heading: l.heading, dates };
       const post = l.feed ? await latestPost(l.feed) : undefined;
       const title = post?.title || l.title;
       const url = post?.url || l.url;
@@ -32,17 +34,21 @@ const resolved = await Promise.all(
         else if (days > 1) extra.push(fill(words.countdown, 'days', String(days)));
       }
       // Counted under your own title, not the newest post's, so a feed's clicks stay in one row.
-      return { kind: 'link' as const, ...l, title, url, extra, click: click(l.title || l.group || title) };
+      return { kind: 'link' as const, ...l, title, url, extra, dates, click: click(l.title || l.group || title) };
     }),
 );
 type Link = Extract<Exclude<(typeof resolved)[number], undefined>, { kind: 'link' }>;
-const sections: { heading?: string; links: Link[] }[] = [];
+const sections: { heading?: string; dates?: Link['dates']; links: Link[] }[] = [];
 for (const item of resolved) {
-  if (item?.kind === 'heading') sections.push({ heading: item.heading, links: [] });
+  if (item?.kind === 'heading') sections.push({ heading: item.heading, dates: item.dates, links: [] });
   else if (item) (sections.at(-1) ?? sections[sections.push({ links: [] }) - 1]).links.push(item);
 }
 // A heading with no links under it is left out.
 const shown = sections.filter((s) => s.links.length > 0);
+const allOff = (s: (typeof sections)[number]) => s.links.every((l) => l.dates.hidden);
+const dated = shown.some((s) => [s, ...s.links].some((i) => i.dates?.['data-from'] || i.dates?.['data-until']));
+// Shows and hides dated links by the visitor's clock (UTC days), and a list or heading left with nothing in it.
+const showDated = `(function(n){document.querySelectorAll('[data-from],[data-until],.links__heading').forEach(function(e){var d=e.dataset;e.hidden=n<Date.parse(d.from)||n>=Date.parse(d.until)+864e5});document.querySelectorAll('.links').forEach(function(u){var h=u.previousElementSibling;u.hidden=!u.querySelector('li:not([hidden])');if(u.hidden&&h.matches('.links__heading'))h.hidden=true})})(Date.now())`;
 const button = profile.button?.label && profile.button?.url ? profile.button : undefined;
 const buttonClick = click(button?.label ?? '');
 const contactClick = click(words.save_contact);
@@ -95,14 +101,14 @@ const contactClick = click(words.save_contact);
           <h2 class="visually-hidden" id="links">{words.links}</h2>
           {shown.map((section) => (
             <>
-              {section.heading && <h3 class="links__heading">{section.heading}</h3>}
-              <ul class="links" role="list">
+              {section.heading && <h3 class="links__heading" {...{ ...section.dates, hidden: section.dates?.hidden || allOff(section) }}>{section.heading}</h3>}
+              <ul class="links" role="list" hidden={allOff(section)}>
                 {section.links.map((l) => {
                   // The grey label: the group, where the link goes, then any live data.
                   const kicker = [l.group, destination(l.url), ...l.extra].filter(Boolean).join(' · ');
                   return (
-                    <li>
-                      <a class:list={['link', l.image && 'link--image', l.click.class]} href={href(l.url)} {...l.click.attrs}>
+                    <li {...l.dates}>
+                      <a class:list={['link', l.featured && 'link--featured', l.image && 'link--image', l.click.class]} href={href(l.url)} {...l.click.attrs}>
                         {l.image && (
                           <Image class="link__image" src={l.image} alt="" width={56} height={56} densities={l.image.format === 'svg' ? undefined : [1, 2]} />
                         )}
@@ -117,6 +123,7 @@ const contactClick = click(words.save_contact);
               </ul>
             </>
           ))}
+          {dated && <script is:inline set:html={showDated} />}
         </>
       )
     }

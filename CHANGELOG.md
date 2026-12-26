@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 (2026-12-26)
+
+- **Featured link.** Add `featured: true` to a link and it stands out from the rest, with an outline and title in your preset's colour.
+- **Dated links change on time.** `from:` and `until:` are now checked in the visitor's browser too, so a link comes and goes at midnight UTC without a rebuild.
+- A link that hasn't started yet is now in the page's code, hidden, so don't put a secret in one. After its last day, it's gone from the code the next time the page builds.
+
 ## 1.6.0 (2026-12-26)
 
 - **Three new colour presets.** `sea` is blue, `plum` is purple and `rose` is pink. With `ink`, `moss` and `clay` that makes six, each with a light and a dark version, and every colour pair passes WCAG AA.

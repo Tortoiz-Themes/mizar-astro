@@ -48,9 +48,10 @@ profile:
 #          That line also shows where the link goes: the site's domain, the email address or the phone number.
 #   note   one short line under the title (optional)
 #   image  a small square picture on the left, in src/assets/ (keep the ../assets/ part), at least 112 × 112 (optional)
+#   featured true makes this link stand out, with an outline in your preset's colour. Best kept to one link.
 #   hidden true keeps the link here but takes it off the page
 #   from   the first day the link shows, like 2027-03-01 (optional)
-#   until  the last day it shows (optional). The page checks the date each time it builds: on GitHub Pages, once a day.
+#   until  the last day it shows (optional). Days are in UTC, and the link comes and goes on time by itself.
 #
 # A line with only heading: puts a small heading between links, e.g.  - heading: Listen
 #

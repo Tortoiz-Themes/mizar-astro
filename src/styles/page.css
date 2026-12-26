@@ -32,6 +32,8 @@
   /* The badge after the name. The space before it can't break, so it never wraps alone. */
   .profile__badge { display: inline-block; width: 0.68em; height: 0.68em; vertical-align: -0.03em; color: var(--brand); }
   .profile__check { stroke: var(--on-brand); }
+  /* Not in blue: a blue tick looks like a social network's verification. */
+  [data-preset='sea'] .profile__badge { color: var(--ink); }
   .profile__line { margin-top: var(--space-2); color: var(--muted); font-size: var(--text-ui); }
   @media (min-width: 30rem) {
     .profile { grid-template-columns: auto 1fr; gap: var(--space-6); }

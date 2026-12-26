@@ -12,7 +12,8 @@ site:
   lang: en
   url: https://mizar-astro.tortoizthemes.com
 
-# The colour of the main button, link hovers and focus rings: ink | moss | clay
+# The colour of the main button, link hovers and focus rings:
+# ink | moss | clay | sea | plum | rose
 preset: ink
 
 # Light or dark: auto follows the visitor's device | light | dark

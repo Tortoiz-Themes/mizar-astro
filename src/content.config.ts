@@ -18,7 +18,7 @@ const settings = defineCollection({
         .object({ title: text(), description: text(), lang: text('en'), url: text() })
         .nullish()
         .transform((v) => v ?? { title: '', description: '', lang: 'en', url: '' }),
-      // ink | moss | clay, or the name of a preset you added in src/styles/tokens.css
+      // ink | moss | clay | sea | plum | rose, or the name of a preset you added in src/styles/tokens.css
       preset: text('ink'),
       color_scheme: z.enum(['auto', 'light', 'dark']).nullish().transform((v) => v ?? 'auto'),
       share_image: z.preprocess(empty, image().optional()),

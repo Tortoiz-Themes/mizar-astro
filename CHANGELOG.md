@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0 (2026-12-26)
+
+- **Three new colour presets.** `sea` is blue, `plum` is purple and `rose` is pink. With `ink`, `moss` and `clay` that makes six, each with a light and a dark version, and every colour pair passes WCAG AA.
+- With `sea`, the badge after your name is black (white in dark mode), so it doesn't look like a social network's blue tick.
+
 ## 1.5.0 (2026-12-25)
 
 - **A badge after your name.** Set `badge: true` under `profile:` for a small tick in your preset's colour. Off unless you turn it on.

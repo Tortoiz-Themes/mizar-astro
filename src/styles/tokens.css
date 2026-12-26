@@ -38,6 +38,9 @@
 
   [data-preset='moss'] { --brand: light-dark(#1e6b3c, #7fc79a); --on-brand: light-dark(#ffffff, #0f1a13); }
   [data-preset='clay'] { --brand: light-dark(#a3412a, #f2a488); --on-brand: light-dark(#ffffff, #1c100c); }
+  [data-preset='sea'] { --brand: light-dark(#17598a, #8cc4ee); --on-brand: light-dark(#ffffff, #0d1a26); }
+  [data-preset='plum'] { --brand: light-dark(#6d3f9c, #cbaaf0); --on-brand: light-dark(#ffffff, #1a1024); }
+  [data-preset='rose'] { --brand: light-dark(#ad2f5f, #f5a3bf); --on-brand: light-dark(#ffffff, #240d15); }
 
   :root[data-scheme='light'] { color-scheme: light; }
   :root[data-scheme='dark'] { color-scheme: dark; }
